@@ -1,87 +1,33 @@
-# Welcome to React Router!
+# Mission Realty
 
-A modern, production-ready template for building full-stack React applications using React Router.
+A public facing property discovery and inquiry experience built with React 19, TypeScript, Vite, React Router Framework Mode, and Tailwind CSS. The current release is a front end preview using clearly marked sample property data; property management, account, and inquiry services are intentionally not connected yet.
 
-[![Open in StackBlitz](https://developer.stackblitz.com/img/open_in_stackblitz.svg)](https://stackblitz.com/github/remix-run/react-router-templates/tree/main/default)
-
-## Features
-
-- 🚀 Server-side rendering
-- ⚡️ Hot Module Replacement (HMR)
-- 📦 Asset bundling and optimization
-- 🔄 Data loading and mutations
-- 🔒 TypeScript by default
-- 🎉 TailwindCSS for styling
-- 📖 [React Router docs](https://reactrouter.com/)
-
-## Getting Started
-
-### Installation
-
-Install the dependencies:
+## Run locally
 
 ```bash
 npm install
-```
-
-### Development
-
-Start the development server with HMR:
-
-```bash
 npm run dev
 ```
 
-Your application will be available at `http://localhost:5173`.
+The app runs at `http://localhost:5173`.
 
-## Building for Production
+## Current UI
 
-Create a production build:
+- Home page with property search and featured homes.
+- Property listings with search, property type and bedroom filters, and rent sorting. Filters are shareable through URL query parameters.
+- Property detail pages with amenities and an inquiry form.
+- Services, About, FAQ, and Contact pages.
+- Responsive layouts and a mobile navigation menu.
+- A local SVG home illustration is used as the temporary property image.
 
-```bash
-npm run build
-```
+Property and inquiry adapters live under `app/features/`. `app/features/properties/service.ts` and `app/features/inquiries/service.ts` are the boundaries to replace with Supabase-backed reads and secure inquiry writes. `app/lib/backend/config.ts` reads the public Supabase settings.
 
-## Deployment
+## Backend setup (later phase)
 
-### Docker Deployment
+Copy `.env.example` to `.env` and set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` when a Supabase project is available. Only the publishable/anonymous key belongs in browser code. Keep service role credentials server-side, and enforce permissions with Supabase Row Level Security policies.
 
-To build and run using Docker:
+The planned next backend steps are to agree the property and inquiry schema, set up authentication and roles, create RLS policies, connect listing and inquiry adapters, and configure image storage. Management dashboard modules, tenant and lease workflows, maintenance operations, payment tracking, and reporting belong to later roadmap phases.
 
-```bash
-docker build -t my-app .
+## Recommended stack status
 
-# Run the container
-docker run -p 3000:3000 my-app
-```
-
-The containerized application can be deployed to any platform that supports Docker, including:
-
-- AWS ECS
-- Google Cloud Run
-- Azure Container Apps
-- Digital Ocean App Platform
-- Fly.io
-- Railway
-
-### DIY Deployment
-
-If you're familiar with deploying Node applications, the built-in app server is production-ready.
-
-Make sure to deploy the output of `npm run build`
-
-```
-├── package.json
-├── package-lock.json (or pnpm-lock.yaml, or bun.lockb)
-├── build/
-│   ├── client/    # Static assets
-│   └── server/    # Server-side code
-```
-
-## Styling
-
-This template comes with [Tailwind CSS](https://tailwindcss.com/) already configured for a simple default starting experience. You can use whatever CSS framework you prefer.
-
----
-
-Built with ❤️ using React Router.
+The repository already includes React 19, TypeScript, Vite, React Router, Tailwind CSS, Lucide icons, and Playwright. Supabase, Redux Toolkit, React Hook Form, Zod, Vitest, and React Testing Library from the roadmap are not installed. They are not needed for this mock-data UI; add them with the related data, validation, and testing phases. GitHub Actions and Vercel configuration are also not present yet.
